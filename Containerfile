@@ -13,6 +13,12 @@ WORKDIR /build
 # 1. Instalacja DNF5 i bazy narzędziowej
 RUN dnf install -y dnf5 && \
     dnf5 copr enable -y @kernel-vanilla/fedora && \
+    # zstd (program) i libzstd (biblioteka) musza miec ta sama wersje. Instalacja systemd-devel ciagnie
+    # libzstd-devel z repo updates i podnosi libzstd, a program zstd (uzywany przez dracut i przez
+    # nvidia.run --extract-only) zostawal w starszej wersji i konczyl prace bledem o wersji biblioteki.
+    # Podnosimy oba razem, przed instalacja jadra.
+    dnf5 upgrade -y zstd libzstd && \
+    zstd --version && \
     mkdir -p /rpms/kernel && \
     # Pobieranie konkretnych wersji jądra wybiórczo pająkiem
     dnf5 download --destdir=/rpms/kernel \
