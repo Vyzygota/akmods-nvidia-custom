@@ -55,8 +55,8 @@ ghcr.io/vyzygota/akmods-nvidia-custom:latest
 Artifacts inside the image:
 
 ```
-/rpms/kernel/   — kernel, kernel-core, kernel-modules RPMs
-/rpms/kmods/    — NVIDIA .ko module files
+/rpms/kernel/   — kernel, kernel-core, kernel-devel, kernel-modules (+ -core, -extra) RPMs
+/rpms/kmods/    — .ko module files: NVIDIA, LenovoLegionLinux and evdi
 /rpms/dummy/    — kernel-nvidia dummy RPM
 ```
 
